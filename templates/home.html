@@ -1,0 +1,391 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ company.name|default:"DRN YAPI" }} - İnşaat, Tadilat & Uygulama{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="hero-pattern"></div>
+    </div>
+    <div class="container">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <div class="hero-badge">
+                <span class="badge-line"></span>
+                <span>{{ company.years_experience|default:"15" }}+ Yıllık Deneyim</span>
+            </div>
+            <h1>
+                <span class="hero-line">Hayalinizdeki</span>
+                <span class="hero-line hero-highlight">Yapıları</span>
+                <span class="hero-line">İnşa Ediyoruz</span>
+            </h1>
+            <p class="hero-desc">İnşaat, tadilat, restorasyon ve uygulama projelerinizde<br>profesyonel çözüm ortağınız.</p>
+            <div class="hero-actions">
+                <a href="{% url 'core:projects' %}" class="btn btn-primary">
+                    <span>Projelerimiz</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="{% url 'core:contact' %}" class="btn btn-outline">
+                    <span>Ücretsiz Keşif</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-stats" data-aos="fade-up" data-aos-delay="300">
+            <div class="stat-card">
+                <span class="stat-number" data-count="{{ company.projects_completed|default:'250' }}">0</span>
+                <span class="stat-label">Tamamlanan Proje</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-card">
+                <span class="stat-number" data-count="{{ company.happy_clients|default:'180' }}">0</span>
+                <span class="stat-label">Mutlu Müşteri</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-card">
+                <span class="stat-number" data-count="{{ company.years_experience|default:'15' }}">0</span>
+                <span class="stat-label">Yıllık Deneyim</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-card">
+                <span class="stat-number" data-count="{{ company.team_size|default:'45' }}">0</span>
+                <span class="stat-label">Uzman Kadro</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <span>Keşfet</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="section services-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">Hizmetlerimiz</span>
+            <h2>Her Türlü İnşaat İşinizde <span class="text-accent">Yanınızdayız</span></h2>
+            <p>Konut inşaatından ticari yapılara, tadilatlardan restorasyona kadar geniş hizmet yelpazemizle projelerinizi hayata geçiriyoruz.</p>
+        </div>
+        <div class="services-grid">
+            {% if services %}
+                {% for service in services %}
+                <div class="service-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+                    {% if service.image %}
+                    <div style="width:100%;height:200px;overflow:hidden;margin-bottom:24px;">
+                        <img src="{{ service.image.url }}" alt="{{ service.title }}" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    {% else %}
+                    <div class="service-icon">
+                        <i class="{{ service.icon }}"></i>
+                    </div>
+                    {% endif %}
+                    <h3>{{ service.title }}</h3>
+                    <p>{{ service.description|truncatewords:20 }}</p>
+                    <a href="{% url 'core:service_detail' service.slug %}" class="service-link">
+                        Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <!-- Default services -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon"><i class="fas fa-building"></i></div>
+                    <h3>Konut İnşaatı</h3>
+                    <p>Modern konut projeleri, villa yapımı ve toplu konut inşaatında uzman kadromuzla hizmetinizdeyiz.</p>
+                    <a href="{% url 'core:services' %}" class="service-link">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon"><i class="fas fa-city"></i></div>
+                    <h3>Ticari Yapılar</h3>
+                    <p>Ofis binaları, mağazalar, iş merkezleri ve endüstriyel yapıların inşaat ve teslimini gerçekleştiriyoruz.</p>
+                    <a href="{% url 'core:services' %}" class="service-link">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
+                    <h3>Tadilat & Dekorasyon</h3>
+                    <p>Ev, ofis ve mağaza tadilatı, iç ve dış cephe yenileme, boya badana ve dekorasyon işleri.</p>
+                    <a href="{% url 'core:services' %}" class="service-link">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon"><i class="fas fa-landmark"></i></div>
+                    <h3>Restorasyon</h3>
+                    <p>Tarihi yapıların restorasyonu, cephe yenileme ve koruma amaçlı onarım projeleri.</p>
+                    <a href="{% url 'core:services' %}" class="service-link">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-icon"><i class="fas fa-hard-hat"></i></div>
+                    <h3>Altyapı Projeleri</h3>
+                    <p>Yol, köprü, kanalizasyon ve altyapı projelerinde anahtar teslim çözümler sunuyoruz.</p>
+                    <a href="{% url 'core:services' %}" class="service-link">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-icon"><i class="fas fa-drafting-compass"></i></div>
+                    <h3>Proje & Danışmanlık</h3>
+                    <p>Mimari proje çizimi, mühendislik danışmanlığı ve yapı denetim hizmetleri.</p>
+                    <a href="{% url 'core:services' %}" class="service-link">Detaylı Bilgi <i class="fas fa-arrow-right"></i></a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- About Preview -->
+<section class="section about-preview">
+    <div class="about-bg-shape"></div>
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-images" data-aos="fade-right">
+                <div class="about-img-main">
+                    <img src="/media/company/about_main.jpg" alt="DRN YAPI" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="about-img-secondary">
+                    <img src="/media/company/about_team.jpg" alt="DRN YAPI Ekibi" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="about-experience-badge">
+                    <span class="exp-number">{{ company.years_experience|default:"15" }}+</span>
+                    <span class="exp-text">Yıllık<br>Deneyim</span>
+                </div>
+            </div>
+            <div class="about-content" data-aos="fade-left">
+                <span class="section-tag">Biz Kimiz?</span>
+                <h2>Güvenilir İnşaat Çözüm <span class="text-accent">Ortağınız</span></h2>
+                <p>{{ company.about|default:"DRN YAPI olarak, 15 yılı aşkın sektör deneyimimizle müşterilerimize en kaliteli hizmeti sunmayı amaçlıyoruz. Konut inşaatından ticari yapılara, tadilatlardan restorasyona kadar geniş yelpazede faaliyet gösteriyoruz." }}</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                        <div>
+                            <h4>Kalite Garantisi</h4>
+                            <p>En yüksek standartlarda malzeme ve işçilik.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                        <div>
+                            <h4>Zamanında Teslimat</h4>
+                            <p>Projelerinizi söz verilen sürede teslim ediyoruz.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                        <div>
+                            <h4>Şeffaf Fiyatlandırma</h4>
+                            <p>Sürpriz maliyetler yok, detaylı teklifler var.</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="{% url 'core:about' %}" class="btn btn-primary">
+                    <span>Daha Fazla Bilgi</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section class="section projects-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">Portfolyo</span>
+            <h2>Tamamlanan <span class="text-accent">Projelerimiz</span></h2>
+            <p>Gurur duyduğumuz projelerimizden bazılarını keşfedin.</p>
+        </div>
+        <div class="projects-grid">
+            {% if featured_projects %}
+                {% for project in featured_projects %}
+                <div class="project-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+                    <div class="project-image">
+                        {% if project.image %}
+                            <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy">
+                        {% else %}
+                            <div class="img-placeholder project-ph">
+                                <i class="fas fa-building"></i>
+                            </div>
+                        {% endif %}
+                        <div class="project-overlay">
+                            <a href="{% url 'core:project_detail' project.slug %}" class="project-btn">
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <span class="project-cat">{{ project.get_category_display }}</span>
+                    </div>
+                    <div class="project-info">
+                        <h3><a href="{% url 'core:project_detail' project.slug %}">{{ project.title }}</a></h3>
+                        <p></p>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <!-- Default projects -->
+                {% for item in "123456"|make_list %}
+                <div class="project-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00">
+                    <div class="project-image">
+                        <div class="img-placeholder project-ph">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <a href="{% url 'core:projects' %}" class="project-btn"><i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <span class="project-cat">Konut</span>
+                    </div>
+                    <div class="project-info">
+                        <h3><a href="{% url 'core:projects' %}">Örnek Proje {{ forloop.counter }}</a></h3>
+                        <p><i class="fas fa-map-marker-alt"></i> İstanbul</p>
+                    </div>
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+        <div class="section-cta" data-aos="fade-up">
+            <a href="{% url 'core:projects' %}" class="btn btn-primary">
+                <span>Tüm Projeler</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Process Section -->
+<section class="section process-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">Süreç</span>
+            <h2>Nasıl <span class="text-accent">Çalışıyoruz?</span></h2>
+        </div>
+        <div class="process-timeline">
+            <div class="process-step" data-aos="fade-up" data-aos-delay="100">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h3>Keşif & Analiz</h3>
+                    <p>Projenizi yerinde inceliyor, ihtiyaçlarınızı detaylı analiz ediyoruz.</p>
+                </div>
+            </div>
+            <div class="process-step" data-aos="fade-up" data-aos-delay="200">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h3>Planlama & Teklif</h3>
+                    <p>Detaylı proje planı ve şeffaf fiyat teklifi hazırlıyoruz.</p>
+                </div>
+            </div>
+            <div class="process-step" data-aos="fade-up" data-aos-delay="300">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h3>Uygulama</h3>
+                    <p>Uzman ekibimizle projenizi en yüksek kalitede hayata geçiriyoruz.</p>
+                </div>
+            </div>
+            <div class="process-step" data-aos="fade-up" data-aos-delay="400">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h3>Teslim & Garanti</h3>
+                    <p>Projenizi zamanında teslim ediyor, garanti ile destekliyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testimonials-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">Referanslar</span>
+            <h2>Müşterilerimiz Ne <span class="text-accent">Diyor?</span></h2>
+        </div>
+        <div class="testimonials-slider" id="testimonialSlider">
+            {% if testimonials %}
+                {% for testimonial in testimonials %}
+                <div class="testimonial-card {% if forloop.first %}active{% endif %}" data-aos="fade-up">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p>{{ testimonial.content }}</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            {% if testimonial.photo %}
+                                <img src="{{ testimonial.photo.url }}" alt="{{ testimonial.name }}">
+                            {% else %}
+                                <i class="fas fa-user"></i>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <strong>{{ testimonial.name }}</strong>
+                            {% if testimonial.company %}<span>{{ testimonial.company }}</span>{% endif %}
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        {% for i in "12345"|make_list %}
+                            {% if forloop.counter <= testimonial.rating %}
+                                <i class="fas fa-star"></i>
+                            {% else %}
+                                <i class="far fa-star"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="testimonial-card active" data-aos="fade-up">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p>"DRN YAPI ekibi, evimizin tadilatında gerçekten harika bir iş çıkardı. Zamanında, bütçe dahilinde ve beklentilerimizin üzerinde bir sonuç aldık. Kesinlikle tavsiye ediyoruz!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"><i class="fas fa-user"></i></div>
+                        <div><strong>Ahmet Yılmaz</strong><span>Ev Sahibi</span></div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p>"Ofisimizin komple renovasyonunu DRN YAPI'e emanet ettik. Profesyonel yaklaşımları ve kaliteli işçilikleri ile çok memnun kaldık. Çalışanlarımız yeni ofisi çok sevdi."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"><i class="fas fa-user"></i></div>
+                        <div><strong>Elif Kaya</strong><span>ABC Şirketi CEO</span></div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p>"Yatırım amaçlı aldığımız arsanın inşaat sürecini DRN YAPI yönetti. Her aşamada bilgilendirilme ve şeffaflık konusunda örnek bir firma. Teşekkürler!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"><i class="fas fa-user"></i></div>
+                        <div><strong>Mehmet Demir</strong><span>Yatırımcı</span></div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        <div class="slider-controls">
+            <button id="prevTestimonial" aria-label="Önceki"><i class="fas fa-chevron-left"></i></button>
+            <div class="slider-dots" id="sliderDots"></div>
+            <button id="nextTestimonial" aria-label="Sonraki"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-bg"></div>
+    <div class="container">
+        <div class="cta-content" data-aos="fade-up">
+            <h2>Projenizi Hayata Geçirmeye<br><span class="text-accent">Hazır mısınız?</span></h2>
+            <p>Ücretsiz keşif ve fiyat teklifi için hemen iletişime geçin.</p>
+            <div class="cta-actions">
+                <a href="{% url 'core:contact' %}" class="btn btn-primary btn-lg">
+                    <span>Ücretsiz Teklif Al</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="tel:{{ company.phone|default:'+902121234567' }}" class="btn btn-outline btn-lg">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Hemen Ara</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

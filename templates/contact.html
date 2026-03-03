@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}İletişim - {{ company.name|default:"DRN YAPI" }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <div class="page-hero-content" data-aos="fade-up">
+            <div class="breadcrumb">
+                <a href="{% url 'core:home' %}">Ana Sayfa</a>
+                <span class="separator">/</span>
+                <span>İletişim</span>
+            </div>
+            <h1>Bize <span class="text-accent">Ulaşın</span></h1>
+            <p>Projeleriniz için ücretsiz keşif ve fiyat teklifi almak ister misiniz? Hemen iletişime geçin.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-grid">
+            <div>
+                <div class="contact-info-cards" data-aos="fade-up">
+                    <div class="contact-info-card">
+                        <i class="fas fa-phone-alt"></i>
+                        <h4>Telefon</h4>
+                        <p>{{ company.phone|default:"+90 (212) 123 45 67" }}</p>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-envelope"></i>
+                        <h4>E-posta</h4>
+                        <p>{{ company.email|default:"info@yapitek.com" }}</p>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Adres</h4>
+                        <p>{{ company.address|default:"Levent Mah. İnşaat Sk. No:42, Beşiktaş / İstanbul" }}</p>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>Çalışma Saatleri</h4>
+                        <p>{{ company.working_hours|default:"Pzt-Cmt: 08:00 - 18:00" }}</p>
+                    </div>
+                </div>
+                <div class="contact-map" data-aos="fade-up" data-aos-delay="200">
+                    {% if company.google_maps_embed %}
+                        {{ company.google_maps_embed|safe }}
+                    {% else %}
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.2!2d29.0!3d41.08!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDA0JzQ4LjAiTiAyOcKwMDAnMDAuMCJF!5e0!3m2!1str!2str!4v1" allowfullscreen="" loading="lazy"></iframe>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="contact-form" data-aos="fade-up" data-aos-delay="100">
+                <h3>Mesaj Gönderin</h3>
+                <p>Formu doldurun, en kısa sürede size dönüş yapalım.</p>
+                <form id="contactForm" action="{% url 'core:contact_submit' %}">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Ad Soyad *</label>
+                            <input type="text" id="name" name="name" required placeholder="Adınız Soyadınız">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-posta *</label>
+                            <input type="email" id="email" name="email" required placeholder="ornek@email.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+90 (5XX) XXX XX XX">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">İlgili Hizmet</label>
+                            <select id="service" name="service">
+                                <option value="">Seçiniz...</option>
+                                {% for service in services %}
+                                    <option value="{{ service.pk }}">{{ service.title }}</option>
+                                {% empty %}
+                                    <option value="">Konut İnşaatı</option>
+                                    <option value="">Ticari Yapılar</option>
+                                    <option value="">Tadilat & Dekorasyon</option>
+                                    <option value="">Restorasyon</option>
+                                    <option value="">Altyapı Projeleri</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Konu *</label>
+                        <input type="text" id="subject" name="subject" required placeholder="Mesajınızın konusu">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mesajınız *</label>
+                        <textarea id="message" name="message" required placeholder="Projeniz hakkında detay verin..."></textarea>
+                    </div>
+                    <div class="form-submit">
+                        <button type="submit" class="btn btn-primary">
+                            <span>Mesaj Gönder</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

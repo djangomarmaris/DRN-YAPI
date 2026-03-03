@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Hakkımızda - {{ company.name|default:"DRN YAPI" }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <div class="page-hero-content" data-aos="fade-up">
+            <div class="breadcrumb">
+                <a href="{% url 'core:home' %}">Ana Sayfa</a>
+                <span class="separator">/</span>
+                <span>Hakkımızda</span>
+            </div>
+            <h1>Biz <span class="text-accent">Kimiz?</span></h1>
+            <p>{{ company.years_experience|default:"15" }} yılı aşkın deneyimimizle inşaat sektörünün güvenilir çözüm ortağıyız.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about-full">
+    <div class="container">
+        <!-- About Content -->
+        <div class="about-grid" style="margin-bottom: 80px;">
+            <div class="about-images" data-aos="fade-right">
+                <div class="about-img-main">
+                    <img src="/media/company/about_main.jpg" alt="DRN YAPI" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="about-experience-badge">
+                    <span class="exp-number">{{ company.years_experience|default:"15" }}+</span>
+                    <span class="exp-text">Yıllık<br>Deneyim</span>
+                </div>
+            </div>
+            <div class="about-content" data-aos="fade-left">
+                <span class="section-tag">Hakkımızda</span>
+                <h2>Kalite ve Güven ile <span class="text-accent">İnşa Ediyoruz</span></h2>
+                <p>{{ company.about|default:"DRN YAPI olarak 2009 yılından bu yana inşaat sektöründe faaliyet göstermekteyiz. Konut, ticari yapı, tadilat, restorasyon ve altyapı projelerinde edindiğimiz deneyim ile müşterilerimize en kaliteli hizmeti sunuyoruz. Müşteri memnuniyeti, kaliteli malzeme kullanımı ve zamanında teslimat ilkelerimizden asla ödün vermiyoruz." }}</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                        <div>
+                            <h4>Lisanslı & Sigortalı</h4>
+                            <p>Tüm projelerimiz tam lisanslı ve sigorta kapsamındadır.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                        <div>
+                            <h4>Uzman Ekip</h4>
+                            <p>{{ company.team_size|default:"45" }}+ kişilik deneyimli mühendis ve usta kadrosu.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                        <div>
+                            <h4>Anahtar Teslim</h4>
+                            <p>Projeden teslimata kadar eksiksiz hizmet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mission & Vision -->
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">Değerlerimiz</span>
+            <h2>Misyon & <span class="text-accent">Vizyon</span></h2>
+        </div>
+        <div class="about-mission-grid">
+            <div class="mission-card" data-aos="fade-up" data-aos-delay="100">
+                <h3><i class="fas fa-bullseye"></i> Misyonumuz</h3>
+                <p>{{ company.mission|default:"Müşterilerimizin hayallerini en yüksek kalite standartlarında, zamanında ve bütçe dahilinde gerçeğe dönüştürmek. Her projede şeffaflık, güvenilirlik ve müşteri memnuniyetini ön planda tutarak sektörde fark yaratmak." }}</p>
+            </div>
+            <div class="mission-card" data-aos="fade-up" data-aos-delay="200">
+                <h3><i class="fas fa-eye"></i> Vizyonumuz</h3>
+                <p>{{ company.vision|default:"Türkiye'nin en güvenilir ve yenilikçi inşaat firması olmak. Sürdürülebilir yapı teknolojileri ve müşteri odaklı yaklaşımımızla sektörde öncü rolü üstlenmek." }}</p>
+            </div>
+        </div>
+
+        <!-- Team -->
+        <div class="section-header" data-aos="fade-up" style="margin-top: 80px;">
+            <span class="section-tag">Ekibimiz</span>
+            <h2>Uzman <span class="text-accent">Kadromuz</span></h2>
+            <p>Deneyimli mühendis ve yöneticilerimizle her projede en iyi sonucu hedefliyoruz.</p>
+        </div>
+        <div class="team-grid">
+            {% if team_members %}
+                {% for member in team_members %}
+                <div class="team-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00">
+                    <div class="team-photo">
+                        {% if member.photo %}
+                            <img src="{{ member.photo.url }}" alt="{{ member.name }}">
+                        {% else %}
+                            <div class="img-placeholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="team-info">
+                        <h4>{{ member.name }}</h4>
+                        <span>{{ member.title }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-photo"><div class="img-placeholder"><i class="fas fa-user"></i></div></div>
+                    <div class="team-info"><h4>Ali Yıldırım</h4><span>Genel Müdür</span></div>
+                </div>
+                <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-photo"><div class="img-placeholder"><i class="fas fa-user"></i></div></div>
+                    <div class="team-info"><h4>Zeynep Arslan</h4><span>Proje Müdürü</span></div>
+                </div>
+                <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="team-photo"><div class="img-placeholder"><i class="fas fa-user"></i></div></div>
+                    <div class="team-info"><h4>Murat Özkan</h4><span>İnşaat Mühendisi</span></div>
+                </div>
+                <div class="team-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="team-photo"><div class="img-placeholder"><i class="fas fa-user"></i></div></div>
+                    <div class="team-info"><h4>Ayşe Koç</h4><span>Mimar</span></div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

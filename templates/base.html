@@ -1,0 +1,172 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ company.name|default:"DRN YAPI" }}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{{ company.slogan|default:'İnşaat, Tadilat, Restorasyon - Profesyonel Çözümler' }}{% endblock %}">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- AOS Animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader">
+            <div class="loader-beam"></div>
+            <div class="loader-beam"></div>
+            <div class="loader-beam"></div>
+            <img src="{% static 'images/logo.png' %}" alt="DRN YAPI" style="height:60px;width:auto;">
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header id="main-header">
+        <div class="header-top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="top-bar-left">
+                        <a href="tel:{{ company.phone|default:'+902121234567' }}">
+                            <i class="fas fa-phone-alt"></i> {{ company.phone|default:"+90 (212) 123 45 67" }}
+                        </a>
+                        <a href="mailto:{{ company.email|default:'info@yapitek.com' }}">
+                            <i class="fas fa-envelope"></i> {{ company.email|default:"info@yapitek.com" }}
+                        </a>
+                    </div>
+                    <div class="top-bar-right">
+                        <div class="social-links">
+                            <a href="{{ company.facebook|default:'#' }}" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="{{ company.instagram|default:'#' }}" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="{{ company.linkedin|default:'#' }}" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="{{ company.youtube|default:'#' }}" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <div class="container">
+                <a href="{% url 'core:home' %}" class="logo">
+                    <img src="{% static 'images/logo.png' %}" alt="DRN YAPI" style="height:55px;width:auto;">
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="{% url 'core:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Ana Sayfa</a></li>
+                    <li><a href="{% url 'core:about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">Hakkımızda</a></li>
+                    <li><a href="{% url 'core:services' %}" class="{% if 'service' in request.resolver_match.url_name %}active{% endif %}">Hizmetler</a></li>
+                    <li><a href="{% url 'core:projects' %}" class="{% if 'project' in request.resolver_match.url_name %}active{% endif %}">Projeler</a></li>
+                    <li><a href="{% url 'core:contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">İletişim</a></li>
+                </ul>
+                <a href="{% url 'core:contact' %}" class="nav-cta">
+                    <span>Teklif Al</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Menü">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <ul>
+                <li><a href="{% url 'core:home' %}">Ana Sayfa</a></li>
+                <li><a href="{% url 'core:about' %}">Hakkımızda</a></li>
+                <li><a href="{% url 'core:services' %}">Hizmetler</a></li>
+                <li><a href="{% url 'core:projects' %}">Projeler</a></li>
+                <li><a href="{% url 'core:contact' %}">İletişim</a></li>
+            </ul>
+            <a href="{% url 'core:contact' %}" class="mobile-cta">Teklif Al <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col footer-about">
+                        <img src="{% static 'images/logo.png' %}" alt="DRN YAPI" style="height:50px;width:auto;margin-bottom:8px;display:block;">
+                        <p>{{ company.about|default:"15 yılı aşkın deneyimimizle inşaat, tadilat, restorasyon ve her türlü yapı işlerinde profesyonel çözümler sunuyoruz. Kalite ve müşteri memnuniyeti önceliğimizdir."|truncatewords:30 }}</p>
+                        <div class="footer-social">
+                            <a href="{{ company.facebook|default:'#' }}"><i class="fab fa-facebook-f"></i></a>
+                            <a href="{{ company.instagram|default:'#' }}"><i class="fab fa-instagram"></i></a>
+                            <a href="{{ company.linkedin|default:'#' }}"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="{{ company.youtube|default:'#' }}"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Hızlı Linkler</h4>
+                        <ul>
+                            <li><a href="{% url 'core:home' %}">Ana Sayfa</a></li>
+                            <li><a href="{% url 'core:about' %}">Hakkımızda</a></li>
+                            <li><a href="{% url 'core:services' %}">Hizmetler</a></li>
+                            <li><a href="{% url 'core:projects' %}">Projeler</a></li>
+                            <li><a href="{% url 'core:contact' %}">İletişim</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Hizmetlerimiz</h4>
+                        <ul>
+                            <li><a href="{% url 'core:services' %}">Konut İnşaatı</a></li>
+                            <li><a href="{% url 'core:services' %}">Ticari Yapılar</a></li>
+                            <li><a href="{% url 'core:services' %}">Tadilat & Dekorasyon</a></li>
+                            <li><a href="{% url 'core:services' %}">Restorasyon</a></li>
+                            <li><a href="{% url 'core:services' %}">Altyapı Projeleri</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>İletişim</h4>
+                        <div class="footer-contact-info">
+                            <p><i class="fas fa-map-marker-alt"></i> {{ company.address|default:"Levent Mah. İnşaat Sk. No:42, Beşiktaş / İstanbul" }}</p>
+                            <p><i class="fas fa-phone-alt"></i> {{ company.phone|default:"+90 (212) 123 45 67" }}</p>
+                            <p><i class="fas fa-envelope"></i> {{ company.email|default:"info@yapitek.com" }}</p>
+                            <p><i class="fas fa-clock"></i> {{ company.working_hours|default:"Pzt-Cmt: 08:00 - 18:00" }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 {{ company.name|default:"DRN YAPI" }}. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" aria-label="Yukarı çık">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/905070233760" class="whatsapp-btn" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
